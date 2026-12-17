@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Email DMARC &amp; Phishing Inspector</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-lockup">
+        <img src="icons/icon48.png" alt="Shield Icon" class="brand-icon" width="26" height="26" />
+        <div class="brand-text">
+          <h1 class="brand-title">DMARC &amp; Phishing Inspector</h1>
+          <span class="brand-subtitle">Live dns.google DoH &amp; Header Forensics</span>
+        </div>
+      </div>
+      <span class="status-chip" id="doh-status-chip">DoH Ready</span>
+    </header>
+
+    <nav class="tab-bar" role="tablist" aria-label="Inspector Modes">
+      <button
+        type="button"
+        class="tab-btn active"
+        id="tab-btn-domain"
+        role="tab"
+        aria-selected="true"
+        aria-controls="panel-domain"
+      >
+        Live Domain Audit
+      </button>
+      <button
+        type="button"
+        class="tab-btn"
+        id="tab-btn-forensics"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-forensics"
+      >
+        Header &amp; Link Forensics
+      </button>
+    </nav>
+
+    <main class="main-content">
+      <!-- TAB 1: LIVE DOMAIN SECURITY AUDIT -->
+      <section id="panel-domain" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-domain">
+        <form id="domain-audit-form" class="search-row" novalidate>
+          <input
+            type="text"
+            id="domain-input"
+            class="text-input"
+            placeholder="Enter domain (e.g. stripe.com)"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Domain name to audit"
+          />
+          <button type="submit" id="audit-btn" class="primary-btn">Audit</button>
+        </form>
+
+        <div id="context-quick-actions" class="quick-chips hidden"></div>
+        <div id="recent-domains-bar" class="recent-bar hidden"></div>
+
+        <div id="domain-error" class="alert-banner alert-critical hidden" role="alert"></div>
+        <div id="domain-loading" class="loading-box hidden">
+          <span class="spinner" aria-hidden="true"></span>
+          <span>Querying MX, SPF, DMARC &amp; CAA via dns.google...</span>
+        </div>
+
+        <div id="domain-results" class="results-stack hidden">
+          <div class="hero-card">
+            <div class="grade-badge" id="result-grade">-</div>
+            <div class="hero-meta">
+              <div class="hero-domain-row">
+                <strong id="result-domain" class="hero-domain">-</strong>
+                <span class="score-pill" id="result-score">0 / 100</span>
+              </div>
+              <div class="hero-badges">
+                <span class="meta-pill" id="result-provider">Provider: -</span>
+                <span class="meta-pill hidden" id="result-rdap">Age: -</span>
+                <span class="meta-pill hidden" id="result-dmarc-inherited"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="records-grid">
+            <article class="record-card">
+              <div class="record-head">
+                <span class="record-label">SPF</span>
+                <span class="badge" id="spf-badge">-</span>
+              </div>
+              <p class="record-sub" id="spf-meta">-</p>
+              <code class="record-raw" id="spf-raw">None</code>
+            </article>
+
+            <article class="record-card">
+              <div class="record-head">
+                <span class="record-label">DMARC</span>
+                <span class="badge" id="dmarc-badge">-</span>
+              </div>
+              <p class="record-sub" id="dmarc-meta">-</p>
+              <code class="record-raw" id="dmarc-raw">None</code>
+            </article>
+
+            <article class="record-card">
+              <div class="record-head">
+                <span class="record-label">MX Hosts</span>
+                <span class="badge" id="mx-badge">-</span>
+              </div>
+              <div class="record-list" id="mx-list"></div>
+            </article>
+
+            <article class="record-card">
+              <div class="record-head">
+                <span class="record-label">CAA Policy</span>
+                <span class="badge" id="caa-badge">-</span>
+              </div>
+              <div class="record-list" id="caa-list"></div>
+            </article>
+          </div>
+
+          <section class="card-section" id="recommendations-section">
+            <h2 class="section-title">Remediation Recommendations</h2>
+            <div id="recommendations-list" class="findings-list"></div>
+          </section>
+
+          <div class="export-bar">
+            <button type="button" id="export-json-btn" class="secondary-btn">Export JSON</button>
+            <button type="button" id="copy-md-btn" class="secondary-btn">Copy Markdown</button>
+            <span id="export-feedback" class="feedback-text" aria-live="polite"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: RAW EMAIL HEADER & PHISHING FORENSICS -->
+      <section id="panel-forensics" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-btn-forensics">
+        <div class="card-section" id="page-context-card">
+          <div class="section-head-row">
+            <h2 class="section-title">Active Tab / Webmail Scan</h2>
+            <button type="button" id="rescan-tab-btn" class="ghost-btn">Rescan Tab</button>
+          </div>
+          <div id="page-context-body" class="context-body">
+            <p class="muted-text">Inspecting active tab context...</p>
+          </div>
+          <div id="page-links-results" class="findings-list hidden"></div>
+        </div>
+
+        <div class="card-section">
+          <div class="section-head-row">
+            <h2 class="section-title">Raw Email Header / .eml Forensics</h2>
+            <div class="btn-group">
+              <button type="button" id="load-sample-btn" class="ghost-btn">Load Phishing Sample</button>
+              <button type="button" id="clear-headers-btn" class="ghost-btn">Clear</button>
+            </div>
+          </div>
+          <textarea
+            id="raw-headers-input"
+            class="header-textarea"
+            rows="6"
+            placeholder="Paste raw email headers (Gmail 'Show original', Outlook 'View message source', or full .eml)..."
+            spellcheck="false"
+            aria-label="Raw email headers input"
+          ></textarea>
+          <div class="action-row">
+            <button type="button" id="analyze-headers-btn" class="primary-btn full-width">
+              Analyze Headers &amp; Links
+            </button>
+          </div>
+        </div>
+
+        <div id="forensics-results" class="results-stack hidden">
+          <div class="verdict-card" id="forensics-verdict-card">
+            <div>
+              <div class="verdict-title" id="forensics-verdict-title">-</div>
+              <div class="verdict-sub" id="forensics-verdict-sub">-</div>
+            </div>
+            <button type="button" id="audit-from-domain-btn" class="secondary-btn hidden">
+              Audit Sender Domain
+            </button>
+          </div>
+
+          <div class="auth-matrix" id="forensics-auth-matrix"></div>
+
+          <section class="card-section" id="forensics-findings-section">
+            <h2 class="section-title">Spoofing &amp; Authentication Findings</h2>
+            <div id="forensics-findings-list" class="findings-list"></div>
+          </section>
+
+          <section class="card-section" id="forensics-hops-section">
+            <h2 class="section-title">Received Hop Timeline (Origin &rarr; Inbox)</h2>
+            <div id="forensics-hops-list" class="hops-list"></div>
+          </section>
+
+          <section class="card-section" id="forensics-links-section">
+            <h2 class="section-title">Extracted Links &amp; Lookalike Threats</h2>
+            <div id="forensics-links-list" class="findings-list"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="upsell-footer">
+      <div class="upsell-copy">
+        <strong>Bulk MSP / Portfolio Audits (10,000+ domains)</strong>
+        <span>Run automated SPF/DMARC/WHOIS grading across entire client fleets.</span>
+      </div>
+      <div class="upsell-links">
+        <a
+          href="https://khoaanh10.github.io/domain-security-grader/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="upsell-btn"
+        >
+          Domain Grader
+        </a>
+        <a
+          href="https://apify.com/murmuring_booth/domain-whois-dns-security"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="upsell-btn upsell-btn-accent"
+        >
+          MSP Bulk API
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+# Dependencies & Python caches
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+
+# OS & Editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Logs & local environment files
+*.log
+.env
+.env.*
+
+# Keep CWS distribution bundles, Nano Banana artwork & extension sources
+!dist/
+!dist/*.zip
+!assets/
+!assets/*.png

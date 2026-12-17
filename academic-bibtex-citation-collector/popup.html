@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academic BibTeX &amp; DOI Collector</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="Academic BibTeX & DOI Collector" class="brand-icon" />
+        <div class="brand-text">
+          <h1>Academic BibTeX &amp; DOI</h1>
+          <p class="subtitle">Crossref, ArXiv &amp; Highwire Collector</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="savedBadge" class="pill pill-accent">0 saved</span>
+        <button id="rescanBtn" type="button" class="btn-icon" title="Rescan active tab" aria-label="Rescan active tab">
+          &#x21bb;
+        </button>
+      </div>
+    </header>
+
+    <form id="lookupForm" class="lookup-bar" autocomplete="off">
+      <input
+        id="lookupInput"
+        type="text"
+        placeholder="Paste DOI or ArXiv ID (e.g. 10.1038/s41586-021-03819-2)"
+        aria-label="DOI or ArXiv identifier"
+      />
+      <button id="resolveBtn" type="submit" class="btn btn-primary">Resolve</button>
+    </form>
+
+    <div id="statusBanner" class="status-banner" role="status" aria-live="polite">
+      Scanning active research tab...
+    </div>
+
+    <section id="emptyState" class="card empty-state" hidden>
+      <p class="empty-title">No academic identifier detected on this tab</p>
+      <p class="empty-desc">
+        Open a paper on ArXiv, Nature, IEEE Xplore, ACM DL, PubMed, ScienceDirect, or bioRxiv — or look up a DOI / ArXiv ID above.
+      </p>
+      <div class="quick-try">
+        <span class="quick-label">Quick lookup:</span>
+        <button type="button" class="chip-btn" data-lookup="10.1038/s41586-021-03819-2">
+          DOI: 10.1038/s41586-021-03819-2
+        </button>
+        <button type="button" class="chip-btn" data-lookup="1706.03762">
+          arXiv:1706.03762
+        </button>
+      </div>
+    </section>
+
+    <section id="paperSection" class="card paper-card" hidden>
+      <div class="paper-meta-top">
+        <span id="paperSourceBadge" class="pill pill-indigo">Crossref</span>
+        <span id="paperKeyBadge" class="pill pill-mono">Key</span>
+        <span id="paperYearBadge" class="pill pill-neutral">2024</span>
+      </div>
+      <h2 id="paperTitle" class="paper-title"></h2>
+      <p id="paperAuthors" class="paper-authors"></p>
+      <p id="paperVenue" class="paper-venue"></p>
+
+      <div id="detectedIdsRow" class="detected-ids" hidden></div>
+
+      <div class="tabs" role="tablist" aria-label="Citation formats">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-format="bibtex">BibTeX</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-format="apa7">APA 7th</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-format="ieee">IEEE</button>
+      </div>
+
+      <pre id="citationPreview" class="citation-preview" tabindex="0"></pre>
+
+      <div class="action-row">
+        <button id="copyBtn" type="button" class="btn btn-primary">Copy Citation</button>
+        <button id="saveBtn" type="button" class="btn btn-coral">Save to Reading List</button>
+      </div>
+    </section>
+
+    <section id="librarySection" class="card library-card">
+      <div class="library-header">
+        <div class="library-title-row">
+          <h3>Reading List</h3>
+          <span id="libraryCount" class="count-chip">0</span>
+        </div>
+        <div class="export-actions">
+          <button id="copyAllBibBtn" type="button" class="btn btn-ghost btn-sm" title="Copy all saved entries as BibTeX">Copy .bib</button>
+          <button id="exportBibBtn" type="button" class="btn btn-ghost btn-sm" title="Download bibliography.bib">Export .bib</button>
+          <button id="exportCsvBtn" type="button" class="btn btn-ghost btn-sm" title="Download bibliography.csv">Export .csv</button>
+        </div>
+      </div>
+
+      <div id="libraryEmpty" class="library-empty">
+        Your reading list is empty. Save detected or resolved papers to export combined BibTeX or CSV bibliographies.
+      </div>
+
+      <ul id="libraryList" class="library-list" hidden></ul>
+
+      <div id="libraryFooter" class="library-footer" hidden>
+        <button id="clearLibraryBtn" type="button" class="btn-link-danger">Clear Reading List</button>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

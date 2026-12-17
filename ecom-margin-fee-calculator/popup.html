@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Com Margin, Fee &amp; ROAS Calculator</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="Logo" class="brand-icon" width="28" height="28" />
+        <div class="brand-text">
+          <h1>E-Com Margin &amp; ROAS</h1>
+          <p class="subtitle">Multi-Marketplace Profit Engine</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-rescan" type="button" class="btn-ghost" title="Re-scan active tab product">Scan</button>
+        <button id="btn-toggle-badge" type="button" class="btn-badge" title="Toggle floating margin badge on active page">Badge Off</button>
+      </div>
+    </header>
+
+    <div id="detect-banner" class="detect-banner">
+      <span id="detect-dot" class="detect-dot"></span>
+      <span id="detect-text">Ready — enter SKU economics or open a product page</span>
+    </div>
+
+    <section class="card">
+      <div class="sku-row">
+        <label class="field field-grow">
+          <span>SKU / Product Title</span>
+          <input id="input-title" type="text" placeholder="e.g. Insulated Tumbler 40oz" autocomplete="off" />
+        </label>
+        <label class="field field-currency">
+          <span>Currency</span>
+          <select id="select-currency" aria-label="Display Currency">
+            <option value="$">USD $</option>
+            <option value="€">EUR €</option>
+            <option value="£">GBP £</option>
+            <option value="C$">CAD C$</option>
+            <option value="A$">AUD A$</option>
+            <option value="S$">SGD S$</option>
+            <option value="RM">MYR RM</option>
+            <option value="₱">PHP ₱</option>
+            <option value="฿">THB ฿</option>
+            <option value="₫">VND ₫</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="marketplace-row">
+        <label class="field field-grow">
+          <span>Marketplace Preset</span>
+          <select id="select-marketplace">
+            <option value="amazon_us_fba">Amazon US (FBA)</option>
+            <option value="shopify_payments">Shopify (Shopify Payments)</option>
+            <option value="etsy_standard">Etsy Standard</option>
+            <option value="etsy_offsite_ads">Etsy + Offsite Ads (15%)</option>
+            <option value="tiktok_shop_us">TikTok Shop US</option>
+            <option value="shopee_mall">Shopee Mall</option>
+          </select>
+        </label>
+      </div>
+      <p id="marketplace-note" class="preset-note"></p>
+
+      <div class="input-grid">
+        <label class="field">
+          <span>Selling Price</span>
+          <div class="input-wrap">
+            <em class="prefix currency-prefix">$</em>
+            <input id="input-price" type="number" min="0" step="0.01" value="39.99" />
+          </div>
+        </label>
+        <label class="field">
+          <span>Unit COGS</span>
+          <div class="input-wrap">
+            <em class="prefix currency-prefix">$</em>
+            <input id="input-cogs" type="number" min="0" step="0.01" value="9.50" />
+          </div>
+        </label>
+        <label class="field">
+          <span>Shipping / Inbound</span>
+          <div class="input-wrap">
+            <em class="prefix currency-prefix">$</em>
+            <input id="input-shipping" type="number" min="0" step="0.01" value="1.50" />
+          </div>
+        </label>
+        <label class="field">
+          <span>Ad Cost (CPA)</span>
+          <div class="input-wrap">
+            <em class="prefix currency-prefix">$</em>
+            <input id="input-ad-cost" type="number" min="0" step="0.01" value="6.00" />
+          </div>
+        </label>
+        <label class="field">
+          <span>Return Rate</span>
+          <div class="input-wrap">
+            <input id="input-return-rate" type="number" min="0" max="100" step="0.1" value="3.0" />
+            <em class="suffix">%</em>
+          </div>
+        </label>
+        <label class="field">
+          <span>VAT / Sales Tax</span>
+          <div class="input-wrap">
+            <input id="input-vat-rate" type="number" min="0" max="100" step="0.1" value="0" />
+            <em class="suffix">%</em>
+          </div>
+        </label>
+      </div>
+
+      <div class="advanced-grid">
+        <label id="fba-tier-field" class="field">
+          <span>FBA Tier / Weight</span>
+          <select id="select-fba-tier">
+            <option value="small_standard">Small Std ≤ 0.11 kg ($3.22)</option>
+            <option value="large_standard_light">Large Std ≤ 0.25 kg ($3.86)</option>
+            <option value="large_standard_1lb" selected>Large Std ≤ 0.46 kg ($4.75)</option>
+            <option value="large_standard_2lb">Large Std ≤ 0.91 kg ($5.77)</option>
+            <option value="large_standard_3lb">Large Std ≤ 1.36 kg ($6.49)</option>
+            <option value="large_bulky">Large Bulky 1.36+ kg ($9.61)</option>
+            <option value="custom_weight">Custom Weight (kg)…</option>
+          </select>
+        </label>
+        <label id="fba-weight-field" class="field hidden">
+          <span>Weight (kg)</span>
+          <div class="input-wrap">
+            <input id="input-fba-weight" type="number" min="0.01" step="0.05" value="0.50" />
+            <em class="suffix">kg</em>
+          </div>
+        </label>
+        <label class="field">
+          <span>Referral Fee Override</span>
+          <div class="input-wrap">
+            <input id="input-referral-override" type="number" min="0" max="100" step="0.1" placeholder="Auto" />
+            <em class="suffix">%</em>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <section class="kpi-panel">
+      <div class="kpi-hero">
+        <div class="kpi-hero-main">
+          <div class="kpi-label-row">
+            <span class="kpi-label">Net Profit / Order</span>
+            <span id="kpi-status-pill" class="status-pill status-profitable">PROFITABLE</span>
+          </div>
+          <div id="kpi-net-profit" class="kpi-value-lg">$0.00</div>
+        </div>
+        <div class="kpi-hero-side">
+          <div class="kpi-mini">
+            <span class="kpi-label">Net Margin</span>
+            <strong id="kpi-net-margin" class="kpi-value-md">0.0%</strong>
+          </div>
+          <div class="kpi-mini">
+            <span class="kpi-label">ROI on COGS</span>
+            <strong id="kpi-roi" class="kpi-value-md">0.0%</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-roas-strip">
+        <div class="roas-cell">
+          <span class="kpi-label">Break-Even ROAS</span>
+          <strong id="kpi-breakeven-roas" class="gold-val">—</strong>
+        </div>
+        <div class="roas-cell">
+          <span class="kpi-label">Max CPA</span>
+          <strong id="kpi-max-cpa" class="cyan-val">$0.00</strong>
+        </div>
+        <div class="roas-cell">
+          <span class="kpi-label">30% Target Price</span>
+          <button id="btn-apply-target-price" type="button" class="target-price-btn" title="Click to apply 30% margin target price">
+            <strong id="kpi-target-price">—</strong>
+            <span class="apply-tag">Apply</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card waterfall-card">
+      <div class="section-header">
+        <h2>Unit Economics Waterfall</h2>
+        <span id="wf-total-fees-chip" class="chip">Fees: $0.00</span>
+      </div>
+      <div id="waterfall-bar" class="waterfall-bar" aria-hidden="true">
+        <div class="seg seg-fees" data-seg="fees" title="Marketplace &amp; Payment Fees"></div>
+        <div class="seg seg-fulfillment" data-seg="fulfillment" title="FBA &amp; Shipping"></div>
+        <div class="seg seg-risk" data-seg="risk" title="Return Loss &amp; VAT"></div>
+        <div class="seg seg-cogs" data-seg="cogs" title="Unit COGS"></div>
+        <div class="seg seg-ads" data-seg="ads" title="Ad Spend (CPA)"></div>
+        <div class="seg seg-profit" data-seg="profit" title="Net Profit"></div>
+      </div>
+      <div class="waterfall-rows">
+        <div class="wf-row wf-top">
+          <span>Selling Price (Gross Revenue)</span>
+          <strong id="wf-revenue">$0.00</strong>
+        </div>
+        <div class="wf-row">
+          <span><i class="dot dot-fees"></i>Referral / Listing Fee</span>
+          <span id="wf-referral">-$0.00</span>
+        </div>
+        <div class="wf-row">
+          <span><i class="dot dot-fees"></i>Payment Processing Fee</span>
+          <span id="wf-payment">-$0.00</span>
+        </div>
+        <div class="wf-row">
+          <span><i class="dot dot-fulfillment"></i>FBA / Fulfillment &amp; Shipping</span>
+          <span id="wf-fulfillment">-$0.00</span>
+        </div>
+        <div class="wf-row">
+          <span><i class="dot dot-risk"></i>Effective Return Loss</span>
+          <span id="wf-returns">-$0.00</span>
+        </div>
+        <div class="wf-row">
+          <span><i class="dot dot-risk"></i>VAT Remittance</span>
+          <span id="wf-vat">-$0.00</span>
+        </div>
+        <div class="wf-row">
+          <span><i class="dot dot-cogs"></i>Product COGS</span>
+          <span id="wf-cogs">-$0.00</span>
+        </div>
+        <div class="wf-row">
+          <span><i class="dot dot-ads"></i>Ad Cost (CPA)</span>
+          <span id="wf-ads">-$0.00</span>
+        </div>
+        <div class="wf-row wf-bottom">
+          <span>Net Profit / Unit</span>
+          <strong id="wf-net-profit">$0.00</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="card saved-card">
+      <div class="section-header">
+        <div class="saved-title-wrap">
+          <h2>Saved SKU Comparison</h2>
+          <span id="saved-count" class="count-badge">0</span>
+        </div>
+        <div class="saved-actions">
+          <button id="btn-save-sku" type="button" class="btn-primary">+ Save SKU</button>
+          <button id="btn-export-csv" type="button" class="btn-secondary">Export CSV</button>
+          <button id="btn-clear-skus" type="button" class="btn-ghost btn-danger" title="Clear all saved SKUs">Clear</button>
+        </div>
+      </div>
+      <div id="saved-list" class="saved-list"></div>
+    </section>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

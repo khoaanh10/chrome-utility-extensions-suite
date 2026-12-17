@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Tech SEO & JSON-LD Schema Auditor",
+  "short_name": "Tech SEO Auditor",
+  "version": "1.0.0",
+  "description": "Audit meta tags, heading hierarchy, OpenGraph, JSON-LD Schema.org & broken links directly in tab.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Tech SEO & JSON-LD Schema Auditor",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*/*",
+        "http://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

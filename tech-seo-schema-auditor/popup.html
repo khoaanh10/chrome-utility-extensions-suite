@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech SEO &amp; JSON-LD Schema Auditor</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand-row">
+        <div class="brand-identity">
+          <img src="icons/icon48.png" alt="Tech SEO & JSON-LD Schema Auditor" class="brand-logo" width="28" height="28">
+          <div class="brand-text">
+            <h1 class="brand-title">Tech SEO &amp; Schema</h1>
+            <p id="active-url" class="active-url" title="">Scanning active tab…</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="btn-rescan" type="button" class="btn btn-primary" title="Re-scan active tab">Re-Scan</button>
+          <button id="btn-export-json" type="button" class="btn btn-ghost" title="Export report as JSON" disabled>JSON</button>
+          <button id="btn-export-csv" type="button" class="btn btn-ghost" title="Export report as CSV" disabled>CSV</button>
+        </div>
+      </div>
+
+      <nav class="tab-nav" role="tablist" aria-label="Audit sections">
+        <button type="button" role="tab" id="tab-btn-overview" class="tab-btn is-active" data-tab="overview" aria-selected="true">
+          <span>Overview</span>
+          <span id="badge-overview" class="tab-badge">–</span>
+        </button>
+        <button type="button" role="tab" id="tab-btn-headings" class="tab-btn" data-tab="headings" aria-selected="false">
+          <span>Headings</span>
+          <span id="badge-headings" class="tab-badge">0</span>
+        </button>
+        <button type="button" role="tab" id="tab-btn-schema" class="tab-btn" data-tab="schema" aria-selected="false">
+          <span>Schema</span>
+          <span id="badge-schema" class="tab-badge">0</span>
+        </button>
+        <button type="button" role="tab" id="tab-btn-links" class="tab-btn" data-tab="links" aria-selected="false">
+          <span>Links</span>
+          <span id="badge-links" class="tab-badge">0</span>
+        </button>
+      </nav>
+    </header>
+
+    <div id="status-banner" class="status-banner hidden" role="status" aria-live="polite"></div>
+
+    <main class="app-main">
+      <!-- OVERVIEW PANEL -->
+      <section id="panel-overview" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-btn-overview">
+        <div id="overview-content" class="panel-stack">
+          <div class="empty-state">Analyzing active page…</div>
+        </div>
+      </section>
+
+      <!-- HEADINGS PANEL -->
+      <section id="panel-headings" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-headings" hidden>
+        <div id="headings-content" class="panel-stack"></div>
+      </section>
+
+      <!-- SCHEMA PANEL -->
+      <section id="panel-schema" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-schema" hidden>
+        <div id="schema-content" class="panel-stack"></div>
+      </section>
+
+      <!-- LINKS PANEL -->
+      <section id="panel-links" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-links" hidden>
+        <div id="links-content" class="panel-stack"></div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Chrome Utility Extensions Suite</title>
+  <meta name="description" content="Local-first, zero-telemetry privacy policy and exact Chrome Web Store permission disclosures for all 5 Manifest V3 extensions in the suite.">
+  <link rel="canonical" href="https://khoaanh10.github.io/chrome-utility-extensions-suite/privacy.html">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Privacy Policy — Chrome Utility Extensions Suite">
+  <meta property="og:description" content="Zero-telemetry, local-first privacy architecture and exact Chrome Web Store permission disclosures for all 5 Manifest V3 extensions.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://khoaanh10.github.io/chrome-utility-extensions-suite/privacy.html">
+  <meta property="og:image" content="https://khoaanh10.github.io/chrome-utility-extensions-suite/assets/hero-banner.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark">MV3</span>
+        <span>Chrome Utility Extensions Suite</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./#extensions">Extensions</a>
+        <a href="./#sandboxes">Live Sandboxes</a>
+        <a href="./#install">Install Guide</a>
+        <a href="./privacy.html" aria-current="page">Privacy Policy</a>
+        <a class="nav-cta" href="https://apify.com/murmuring_booth" target="_blank" rel="noopener noreferrer">Apify Actors ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="legal-main">
+    <div class="container legal-container">
+      <div class="legal-breadcrumb">
+        <a href="./">← Back to Extensions Suite</a>
+      </div>
+
+      <article class="legal-card">
+        <span class="eyebrow">Chrome Web Store Compliance · Effective December 17, 2026</span>
+        <h1>Privacy Policy — Chrome Utility Extensions Suite</h1>
+        <p class="legal-lead">
+          All five Manifest V3 Chrome extensions in the <strong>Chrome Utility Extensions Suite</strong>—plus the interactive browser sandboxes hosted on this GitHub Pages showcase—follow a strict <strong>local-first, zero-telemetry architecture</strong>.
+        </p>
+
+        <section class="legal-section">
+          <h2>1. Zero Telemetry, No Analytics &amp; No Data Sales</h2>
+          <ul class="legal-list">
+            <li><strong>No Tracking or Analytics SDKs:</strong> None of the 5 extensions or this landing page load Google Analytics, Mixpanel, advertising pixels, fingerprinting scripts, or remote telemetry beacons.</li>
+            <li><strong>No Remote Code Execution:</strong> Every extension ships 100% self-contained ES modules (<code>popup.js</code>, <code>content.js</code>, <code>src/*.mjs</code>) inside its <code>.zip</code> bundle in full Manifest V3 compliance.</li>
+            <li><strong>No Sale or Monetization of User Data:</strong> We never collect, store on external servers, sell, or share browsing history, invoice figures, email bodies, saved SKUs, or reading lists.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2>2. Exact Permissions &amp; Network Scope by Extension</h2>
+          <div class="privacy-grid">
+            <div class="privacy-ext-box">
+              <h3>Table &amp; Invoice Excel Exporter</h3>
+              <p class="mono-meta">Permissions: activeTab, scripting, storage · Host permissions: [] (Offline)</p>
+              <p>Parses HTML tables, ARIA grids, and invoice line items 100% locally in memory to generate <code>.xlsx</code>, <code>.csv</code>, and <code>.tsv</code> downloads. Performs zero network requests. Saves UI toggles locally via <code>chrome.storage.local</code>.</p>
+              <a href="table-invoice-excel-exporter/PRIVACY.md">View extension PRIVACY.md →</a>
+            </div>
+
+            <div class="privacy-ext-box">
+              <h3>E-Com Margin, Fee &amp; ROAS Calculator</h3>
+              <p class="mono-meta">Permissions: activeTab, scripting, storage · Host permissions: [] (Offline)</p>
+              <p>Reads active product listing titles and prices on demand via <code>activeTab</code> + <code>scripting</code>. Performs zero network requests. Saved SKU comparisons remain solely inside <code>chrome.storage.local</code> and can be cleared in 1 click.</p>
+              <a href="ecom-margin-fee-calculator/PRIVACY.md">View extension PRIVACY.md →</a>
+            </div>
+
+            <div class="privacy-ext-box">
+              <h3>Email DMARC &amp; Phishing Inspector</h3>
+              <p class="mono-meta">Permissions: activeTab, scripting, storage · Hosts: dns.google, rdap.org</p>
+              <p>Raw email headers, subjects, and visible webmail links (<code>mail.google.com</code>, Outlook Web) are analyzed <strong>100% locally in memory</strong> and never leave your browser. Live domain audits send only the public domain name (e.g., <code>stripe.com</code>) to Google Public DoH (<code>dns.google/resolve</code>) and <code>rdap.org</code>.</p>
+              <a href="email-dmarc-phishing-inspector/PRIVACY.md">View extension PRIVACY.md →</a>
+            </div>
+
+            <div class="privacy-ext-box">
+              <h3>Tech SEO &amp; JSON-LD Schema Auditor</h3>
+              <p class="mono-meta">Permissions: activeTab, scripting, storage · Hosts: http://*/*, https://*/*</p>
+              <p>DOM metadata, headings, image <code>alt</code> checks, and Schema.org JSON-LD validation execute locally. Outbound <code>HEAD</code>/<code>GET</code> requests occur <strong>only</strong> when you explicitly click <strong>Scan Live Links</strong>. Recent summaries (max 8 URLs) cache in <code>chrome.storage.local</code>.</p>
+              <a href="tech-seo-schema-auditor/PRIVACY.md">View extension PRIVACY.md →</a>
+            </div>
+
+            <div class="privacy-ext-box">
+              <h3>Academic BibTeX &amp; DOI Collector</h3>
+              <p class="mono-meta">Permissions: activeTab, scripting, storage · Hosts: api.crossref.org, export.arxiv.org</p>
+              <p>Extracts DOIs, ArXiv IDs, PMIDs, and Highwire meta tags on supported scholarly portals. Sends only the normalized DOI or ArXiv ID to Crossref (<code>api.crossref.org</code>) or ArXiv (<code>export.arxiv.org</code>) when resolving metadata. Saved Reading Lists stay in <code>chrome.storage.local</code>.</p>
+              <a href="academic-bibtex-citation-collector/PRIVACY.md">View extension PRIVACY.md →</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="legal-section">
+          <h2>3. Interactive Showcase Sandboxes on This Website</h2>
+          <p>
+            The interactive sandboxes on <a href="./">khoaanh10.github.io/chrome-utility-extensions-suite/</a> run directly inside your browser using the exact ES modules shipped with each extension. When you explicitly initiate a live lookup inside a sandbox:
+          </p>
+          <ul class="legal-list">
+            <li><strong>Table Exporter, Margin Calculator &amp; SEO Sandbox:</strong> Execute 100% locally in client-side JavaScript with zero external network traffic.</li>
+            <li><strong>Live DMARC Domain Check Sandbox:</strong> Queries Google Public DNS-over-HTTPS (<code>https://dns.google/resolve</code>) directly from your browser for the domain you enter.</li>
+            <li><strong>Live DOI / ArXiv Citation Sandbox:</strong> Queries public scholarly endpoints (<code>https://api.crossref.org/works/</code>, and CORS-enabled public registries <code>https://api.openalex.org/works/</code> / <code>https://api.datacite.org/dois/</code> for ArXiv DOIs) directly from your browser.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2>4. Data Retention, User Control &amp; Contact</h2>
+          <p>
+            Because all user preferences, SKU lists, audit caches, and citation reading lists are stored locally inside Chrome's <code>chrome.storage.local</code>, you retain full ownership and can wipe all stored data anytime via each extension's built-in Clear button, Chrome's extension storage settings, or by uninstalling the extension.
+          </p>
+          <p>
+            For source audits, security disclosures, or privacy questions, inspect the open repository or open an issue at
+            <a href="https://github.com/khoaanh10/chrome-utility-extensions-suite" target="_blank" rel="noopener noreferrer">github.com/khoaanh10/chrome-utility-extensions-suite</a>.
+          </p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Chrome Utility Extensions Suite · Built for Manifest V3 Local Privacy</p>
+      <div class="footer-links">
+        <a href="./">Home</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="https://github.com/khoaanh10/chrome-utility-extensions-suite" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+        <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener noreferrer">Apify Actors</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

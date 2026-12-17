@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Table &amp; Invoice Excel Exporter</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="Extension icon" class="brand-icon" width="28" height="28">
+        <div class="brand-text">
+          <h1>Table &amp; Invoice Exporter</h1>
+          <p class="subtitle">100% local MV3 parser · XLSX · UTF-8 CSV · TSV</p>
+        </div>
+      </div>
+      <div class="mode-tabs" role="tablist" aria-label="Input Source">
+        <button type="button" id="tabPageBtn" class="mode-tab active" role="tab" aria-selected="true">
+          Page Tables <span id="tableCountBadge" class="count-badge">0</span>
+        </button>
+        <button type="button" id="tabSandboxBtn" class="mode-tab" role="tab" aria-selected="false">
+          Paste Sandbox
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- Page Tables Panel -->
+      <section id="pagePanel" class="panel">
+        <div class="panel-header">
+          <div id="pageStatusText" class="status-line">Scanning active tab...</div>
+          <button type="button" id="rescanBtn" class="btn-ghost" title="Rescan current webpage">Rescan</button>
+        </div>
+
+        <div id="tableList" class="table-list" role="listbox" aria-label="Detected tables on page"></div>
+
+        <div id="emptyPageState" class="empty-state hidden">
+          <p id="emptyPageMessage">No data tables or invoice blocks detected on this tab.</p>
+          <button type="button" id="switchToSandboxBtn" class="btn-secondary">Open Paste Sandbox</button>
+        </div>
+      </section>
+
+      <!-- Paste Sandbox Panel -->
+      <section id="sandboxPanel" class="panel hidden">
+        <div class="panel-header">
+          <span class="status-line">Paste HTML &lt;table&gt;, Invoice text, Excel TSV, or CSV</span>
+          <div class="chip-group">
+            <button type="button" id="loadInvoiceSampleBtn" class="chip-btn">Sample Invoice</button>
+            <button type="button" id="loadSpanSampleBtn" class="chip-btn">Sample Span Table</button>
+            <button type="button" id="clearSandboxBtn" class="chip-btn">Clear</button>
+          </div>
+        </div>
+        <textarea
+          id="sandboxInput"
+          class="sandbox-textarea"
+          spellcheck="false"
+          placeholder="Paste raw HTML &lt;table&gt;...&lt;/table&gt;, TSV from Sheets/Excel, CSV, or invoice line items..."
+        ></textarea>
+        <div id="sandboxSelectorRow" class="sandbox-selector hidden">
+          <label for="sandboxTableSelect">Detected Table:</label>
+          <select id="sandboxTableSelect" class="select-input"></select>
+        </div>
+      </section>
+
+      <!-- Normalization Options -->
+      <section class="controls-bar" aria-label="Export options">
+        <label class="toggle-item" title="Convert $1,240.50, EUR 1.234,56, (450.00), and 12.5% into true numbers">
+          <input type="checkbox" id="optAutoClean" checked>
+          <span>Numeric Auto-Cleanup</span>
+        </label>
+        <label class="toggle-item" title="Style & freeze first row as table headers, deduplicate duplicate names">
+          <input type="checkbox" id="optHasHeader" checked>
+          <span>First Row Header</span>
+        </label>
+        <label class="toggle-item" title="Fill spanned cells cleanly across rowspan &amp; colspan">
+          <input type="checkbox" id="optRepeatMerged" checked>
+          <span>Expand &amp; Fill Spans</span>
+        </label>
+        <label class="toggle-item" id="summarySheetToggleWrap" title="Add a second worksheet with extracted invoice KPIs in .xlsx">
+          <input type="checkbox" id="optIncludeSummarySheet" checked>
+          <span>KPI Sheet in XLSX</span>
+        </label>
+      </section>
+
+      <!-- Invoice KPI Strip -->
+      <section id="kpiStrip" class="kpi-strip hidden" aria-label="Extracted Invoice Summary">
+        <div class="kpi-card">
+          <span class="kpi-label">Invoice #</span>
+          <strong id="kpiInvNo" class="kpi-val">—</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Date</span>
+          <strong id="kpiInvDate" class="kpi-val">—</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Subtotal</span>
+          <strong id="kpiSubtotal" class="kpi-val mono">—</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Tax</span>
+          <strong id="kpiTax" class="kpi-val mono">—</strong>
+        </div>
+        <div class="kpi-card kpi-highlight">
+          <span class="kpi-label">Total</span>
+          <strong id="kpiTotal" class="kpi-val mono">—</strong>
+        </div>
+      </section>
+
+      <!-- Live Normalized Preview -->
+      <section class="preview-section">
+        <div class="preview-header">
+          <span id="previewMeta" class="preview-meta">Select or paste a table to preview</span>
+          <span id="numericMeta" class="numeric-meta"></span>
+        </div>
+        <div id="previewScroll" class="preview-scroll">
+          <table id="previewTable" class="preview-table"></table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Sticky Export Bar & Pro Banner -->
+    <footer class="footer">
+      <div class="actions-row">
+        <button type="button" id="downloadXlsxBtn" class="btn-primary" disabled>
+          Download .XLSX
+        </button>
+        <button type="button" id="downloadCsvBtn" class="btn-secondary" disabled>
+          Download .CSV
+        </button>
+        <button type="button" id="copyTsvBtn" class="btn-secondary" disabled>
+          Copy TSV (Sheets/Excel)
+        </button>
+      </div>
+      <div id="toastBar" class="toast-bar hidden" role="status" aria-live="polite"></div>
+
+      <div class="pro-banner">
+        <div class="pro-copy">
+          <span class="pro-badge">PRO SUITE</span>
+          <span>Batch multi-page table exports, PDF invoice OCR &amp; automation</span>
+        </div>
+        <a
+          href="https://khoaanh10.github.io/chrome-utility-extensions-suite/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="pro-link"
+        >
+          Upgrade &amp; Suite &rarr;
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

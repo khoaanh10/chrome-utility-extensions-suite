@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "Academic BibTeX & DOI Collector",
+  "version": "1.0.0",
+  "description": "Capture DOI, ArXiv & PubMed papers in 1 click and export BibTeX, APA 7th, IEEE & CSV bibliographies.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://api.crossref.org/*",
+    "https://export.arxiv.org/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Academic BibTeX & DOI Collector",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://arxiv.org/*",
+        "https://www.nature.com/*",
+        "https://ieeexplore.ieee.org/*",
+        "https://dl.acm.org/*",
+        "https://pubmed.ncbi.nlm.nih.gov/*",
+        "https://scholar.google.com/*",
+        "https://www.sciencedirect.com/*",
+        "https://www.biorxiv.org/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
